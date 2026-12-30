@@ -1,24 +1,19 @@
-# ModeTrack Vocal Processor 0.1 (fase 1)
+# ModeTrack Vocal Processor 0.2
 
-## Obtener el VST3 para Windows / AU para Mac
-1. Crea un repositorio en GitHub y sube TODO el contenido de esta carpeta (incluida `.github`).
-2. Pestaña Actions > "Compilar plugin" > espera a que termine > descarga el artefacto.
-3. Windows: copia la carpeta `.vst3` a `C:\Program Files\Common Files\VST3` y reescanea en FL Studio.
-   macOS: `.vst3` a `/Library/Audio/Plug-Ins/VST3`, `.component` a `/Library/Audio/Plug-Ins/Components`
-   (sin firma de Apple, macOS puede bloquearlo).
+## Compilar en GitHub
+Sube el contenido de esta carpeta a tu repositorio (reemplazando lo anterior). Debe existir
+`.github/workflows/build.yml`. Actions compila VST3 (Windows y macOS) y AU (macOS).
 
-Local: `cmake -S . -B build && cmake --build build --config Release` (descarga JUCE 8.0.4).
-JUCE tiene licencia propia: revísala antes de distribuir.
+## Perillas
+Arrastrar o rueda: un paso. Shift: ajuste fino. Doble clic o Alt+clic: valor inicial.
+Clic en el número o clic derecho: escribir el valor. Todas son automatizables.
 
 ## Hecho
-Detección de tono, corrección por escala, Retune/Flex/Humanize/Formant/Transpose/Detune/Mix/Bypass,
-Auto Key y Learn (solo mayor/menor), 4 armonías, 15 presets de fábrica y presets propios,
-interfaz redimensionable.
+Afinación, 4 armonías, 9 módulos (Pitch, Throat, Breath, Tube, Reverb, Delay, Chorus, EQ, Compresor),
+Input/Output, presets (guardar, renombrar, duplicar, eliminar, importar, exportar), ventana redimensionable.
 
 ## Pendiente
-Edición en Graph Mode (ahora solo visor en vivo), los 9 efectos, pestañas Graph/Harmony,
-AAX, pruebas en DAWs reales y ajuste fino con voces grabadas.
+Edición en Graph Mode (solo visor), pestañas Graph/Harmony, CLAP, AAX, pruebas en DAWs y con voces reales.
 
-## Límites conocidos
-- Latencia: 3 periodos de 80 Hz (37,5 ms a 48 kHz). Sirve para mezcla; para monitorear en directo hay que bajarla.
-- Voces por debajo de 80 Hz no se afinan. Formant limitado a ±4 semitonos. Entrada estéreo: la voz se procesa en mono.
+## Límites
+Latencia 37,5 ms a 48 kHz. No afina por debajo de 80 Hz. El delay no se sincroniza con el tempo.

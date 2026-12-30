@@ -18,6 +18,7 @@ struct Params {
     int scale = 1;          // 0 mayor, 1 menor natural, 2 menor armónica, 3 cromática
     int inputType = 0;      // Male, Female, Alto, Tenor, Custom
     float retuneMs = 15, flex = 0.2f, humanize = 0.3f, formant = 0;  // formant: semitonos
+    float shiftCents = 0;   // desplazamiento fino posterior a la corrección
     float transpose = 0, detune = 0, mix = 1, harmonyMix = 1;
     bool enabled = true, bypass = false;
     std::array<Harmony, kHarmonies> harmony;
@@ -207,7 +208,7 @@ private:
         float tau = p.retuneMs / 1000.f;
         if (noteTime > 0.2f) tau += p.humanize * 0.15f;
         corr += (wanted - corr) * (tau <= 0.0005f ? 1.f : 1.f - std::exp(-dt / tau));
-        return corr + ref + p.transpose;
+        return corr + ref + p.transpose + p.shiftCents / 100.f;
     }
 
     void synthesise(int index, const Params& p) {
